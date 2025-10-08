@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
+    </style>
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <header class="panels" onclick="toggleOpen(event)"></header>
+    
+    <script>
+        const myPanel = [
+            {word: "Mythology", photo: "https://imgs.search.brave.com/0snM0MPfZKsX6IE98Uk6zgtW4iA5Jg91iNULakpfto4/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvMTU3/ODU0NDIyOC92ZWN0/b3IvdHdlbHZlLW9s/eW1waWFucy5qcGc_/cz02MTJ4NjEyJnc9/MCZrPTIwJmM9NDdI/MjJaSVhnWk5ZdGZQ/M1J1aEFOVmNEanB6/SUdqeEY2T2djTGV5/V0RrQT0"},
+            {word: "Psychology", photo: "https://imgs.search.brave.com/Lcg6PADlZEDEr9ECwuZBxA1UUFF0mBI5LW0EChyug8o/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aHVt/YnMuZHJlYW1zdGlt/ZS5jb20vYi9uby1z/dHJlc3MtcHN5Y2hv/bG9neS1waG90b2dy/YXBoeS12ZXJ5LWhp/Z2gtcXVhbGl0eS1j/b25jZXB0LXlvdS1j/YW4tdXNlLXdvcmst/YWxsLXlvdXItbmVl/ZHMtc3VjaC1hcy1i/b29rcy13ZWItZGVz/aWduLTg2Njg3MzEw/LmpwZw"},
+            {word: "Magick", photo: "https://imgs.search.brave.com/glpkbVnvBYlqactmhbiXftgHludDANV4mmxKRZF1bhI/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzAyLzAwLzc4LzAy/LzM2MF9GXzIwMDc4/MDI0M19LeWxIZjIx/MGI2a2NKZDY4Q1FB/YURnNlp0VUY1RHpz/Ty5qcGc"},
+            {word: "Cultures", photo: "https://imgs.search.brave.com/Dw_2U3RcJuFbOsrKABRnOibwfW8zenQq5eZZe4am9Pk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90aGVm/YWN0c29md2FyLm9y/Zy93cC1jb250ZW50/L3VwbG9hZHMvMjAy/NS8wMS9tYWMtcGh1/LTMuanBn"},
+            {word: "Music", photo: "https://imgs.search.brave.com/LqyIZtf5X3hPeR4-q0o1jdYBaYixmFguNcENaq2-gVY/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzL2IzLzIz/LzQyL2IzMjM0MmNk/N2NkZjA3ZDM0NGU1/NDcwNTdmMjQ3ZWI5/LmpwZw"}
+
+        ];
+        
+        myPanel.forEach(obj=>document.querySelector(".panels").innerHTML+=`
+            <div class="panel ${obj.word}">${obj.word}</div>
+        `)
+
+        const panelList=document.querySelectorAll(".panel") //iterálandó, nodeList
+        panelList.forEach((panel, index)=>panel.style.backgroundImage=`url(${myPanel[index].photo})`)
+
+        const toggleOpen=(e)=>{
+            panelList.forEach(panel=>panel==e.target ? e.target.classList.toggle("open") : panel.classList.remove("open"))
+        }
+    
+    </script>
+</body>
+</html>
